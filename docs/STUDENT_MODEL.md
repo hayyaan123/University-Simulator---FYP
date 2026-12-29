@@ -56,6 +56,29 @@ A little tiredness changes little; the chance reaches 1 at zero energy. The curv
 
 The team confirmed this formula on 2026-10-09 (decision #24), and it is what the code does.
 
+### Does a study hour count the same as a class hour? (research note, 2026-11-18)
+
+This is a research note. It does not change the formula.
+
+The question: can a student who never attends get a high grade? In the model, yes, if they put in all the hours as study. The research says that happens in real life too, but rarely.
+
+| Finding | Source |
+| --- | --- |
+| Attendance and grades are linked (r ≈ 0.44), but this alone doesn't show that attending causes better grades | 2 |
+| When students are randomly assigned, attending a lecture raises exam scores by about 9 to 18% | 12 |
+| Students who were made to attend did better on the final than similar students who weren't | 13 |
+| Missing class lowers grades, but the effect is clear only for stronger students | 14 |
+| When each student is compared with themselves, the attendance effect disappears and study time matters more | 15 |
+| Total study time doesn't predict grades well; focused study in a quiet place does | 3 |
+| Unconfirmed (from a search summary, papers not read yet): only high performers made up for a missed lecture by watching the recording. Students who used recordings instead of attending did worse | 16, 17 |
+
+**What it means for the model**
+
+- The studies built to show cause and effect don't agree on which counts for more, attendance (12, 13, 14) or study time (15). Weighting an hour of each the same sits between them, so we keep it. No source gives a number we could use instead.
+- A student who never attends but studies the full hours can score high. That is possible but rare in real data, and our model has the same result.
+- In real life, what separates students who skip and still do well is ability and how well they study. The model has neither: they would be hidden student values, which decisions #19 to #23 rule out. This is a known limit.
+- **For the errand planner:** if study only fits in the gaps between classes a student attends, a student who never attends can never study, and so scores 0. That is harsher than the evidence. The planner should let a student come in to study on a day they skip class.
+
 ## Determinants
 
 Arrows show the direction of the effect; "–" means no effect.
@@ -177,6 +200,17 @@ Sources 1 to 11 were opened and read on 2026-10-02 (the page, the abstract or th
 9. Beermann, M., & Sieben, A. (2023). The connection between stress, density, and speed in crowds. *Scientific Reports*, 13, 13626. <https://doi.org/10.1038/s41598-023-39006-8>. Skin-conductance arousal rose with crowd density. It is about walking crowds, not classrooms, so it supports the direction only.
 10. Microsoft Human Factors Lab (2021). *Research proves your brain needs breaks.* <https://www.microsoft.com/en-us/worklab/work-trend-index/brain-research>. 14 people, EEG. It is an industry study, not peer reviewed, so it is weak evidence; a peer-reviewed source would be better.
 11. Boksem, M. A. S., & Tops, M. (2008). Mental fatigue: costs and benefits. *Brain Research Reviews*. <https://boksem.nl/pdf/boksem2008brr.pdf>. People stop wanting to continue a task when its energy cost outweighs its reward. First page read; volume and pages still to add.
+
+Sources 12 to 17 were found on 2026-11-18 for the research note on study and class hours. Only abstracts, catalogue records and summaries were read, not the full papers; each entry says which.
+
+12. Chen, J., & Lin, T.-F. (2008). Class attendance and exam performance: a randomized experiment. *Journal of Economic Education*, 39(3), 213–227. <https://ideas.repec.org/a/taf/jeduce/v39y2008i3p213-227.html>. Attending a lecture goes with a 9.4% to 18.0% better exam score for students who attend. Read from the abstract (<https://papers.ssrn.com/abstract=908923>).
+13. Dobkin, C., Gil, R., & Marion, J. (2010). Skipping class in college and exam performance: evidence from a regression discontinuity classroom experiment. *Economics of Education Review*, 29(4), 566–575. <https://econpapers.repec.org/RePEc:eee:ecoedu:v:29:y:2010:i:4:p:566-575>. Attendance was required only for students below the median on the midterm; that requirement goes with a significant difference on the final exam. Read from the catalogue record; effect sizes still to check in the paper.
+14. Arulampalam, W., Naylor, R. A., & Smith, J. (2012). Am I missing something? The effects of absence from class on student performance. *Economics of Education Review*, 31(4), 363–375. <https://econpapers.repec.org/RePEc:eee:ecoedu:v:31:y:2012:i:4:p:363-375>. UK economics students; missing class lowers performance, and the effect is causal only for the better-performing students. Read from the abstract (IZA working paper DP 3749: <https://econpapers.repec.org/RePEc:iza:izadps:dp3749>).
+15. Andrietti, V., & Velasco, C. (2015). Lecture attendance, study time, and academic performance: a panel data study. *Journal of Economic Education*, 46(3), 239–259. <https://ideas.repec.org/a/taf/jeduce/v46y2015i3p239-259.html>. In the cross-section, both attendance and study time help, and an hour of attendance helps more. Comparing each student with themselves, the attendance effect disappears and the study-time effect grows. Read from the abstract; no coefficients on that page.
+16. Ebbert, D., & Dutke, S. (2020). *Research in Learning Technology*. Title, volume and pages still to add. <https://journal.alt.ac.uk/index.php/rlt/article/view/2258/2601>. Not opened. A search summary named this as one of the studies behind the recordings findings, but which finding is in this paper is still to check. Self-reported data.
+17. Studies of lecture recordings, including Doggrell (2018). Exact papers still to find. A search summary reported two findings from this group: only high performers made up for a missed lecture with a recording, and students who used recordings instead of attending got lower grades. Each finding still needs to be matched to its paper. A starting point: <https://theconversation.com/lecture-recordings-mean-fewer-students-are-turning-up-does-it-matter-131988> (a news piece, not peer reviewed).
+
+Source 3 is backed up by summaries saying focused study and a quiet place mattered more than total hours (<https://grouplens.org/blog/getting-good-grades/>, a blog post). The paper itself is still to read.
 
 Still to find (Arya): a source for commuting and tiredness (a study linking longer commutes to less sleep came up in search but was not opened), a classroom study of crowding, a peer-reviewed replacement for source 10, and anything on how often rested students skip.
 
